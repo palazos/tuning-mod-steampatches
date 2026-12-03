@@ -1,27 +1,9 @@
-# tuning-mod-steampatches
+# Steam Game Patches
 
-Winlator Tuning **Steam Game Patches** module (Modularization Context v3).
+Changes a few bytes in specific Steam games so they can run correctly here. The patch is applied when a download finishes and again on each launch. Stores must be installed.
 
-## Dual purpose
+<img src="docs/squad-blast.jpg" width="460">
 
-1. **Development / sync** — Kotlin implementation of same-size byte patches for Steam game installs.
-2. **On-demand install** — users install `steampatches-module.zip` from GitHub Releases via **Tuning Modules**.
+Squad Blast is included, so public matches can start. The game was stalling on a memory check long enough for Photon to drop the session, and it was not telling the service it was a normal Windows PC. The patch skips that check and reports it as a Windows PC, so the match stays up.
 
-## Installable package (`steampatches-module.zip`)
-
-```
-module.json
-runtime.jar          # classes.dex (SteamPatchTable, plugin)
-```
-
-No native libraries. The shortcut toggle and its strings stay in the product APK. The module applies the bytes when installed.
-
-Requires the Stores module, any installed version. Uninstalling Stores also removes this module.
-
-Current package version: **0.1.1**.
-
-## Product wiring
-
-- Catalog id: `steampatches`
-- Install path: `files/tuning-modules/steampatches/`
-- APK keeps SPI (`steampatches-api`), `SteamPatchesBridge`, and the `SteamPatches` facade the stores dex already calls
+The shortcut switch Tuning Game Patch is on the General page, on by default. Turning it off puts the original files back. Open the info button after installing to see which games this version covers.
